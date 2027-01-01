@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Build & packaging outputs
+out/
+dist/
+dist-release/
+*.exe
+*.blockmap
+*.asar
+
+# TypeScript build cache
+*.tsbuildinfo
+
+# Logs & temp files
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Local environment & runtime data
+.env
+.env.*
+*.db
+*.db-journal
+*.db-wal
+*.db.tmp
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,22 @@
+appId: com.sposhify.desktop
+productName: Sposhify
+copyright: Copyright © 2026 Sposhify
+directories:
+  output: dist-release
+  buildResources: build
+files:
+  - out/**/*
+  - '!node_modules/**/*.map'
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: build/icon.ico
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
