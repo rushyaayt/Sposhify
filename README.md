@@ -106,19 +106,44 @@ Renderer Process (src/renderer/src/)
 
 ---
 
-## Getting Started
+## Download & Install (Windows)
 
-### Prerequisites
+### Option 1: Direct Installer (Recommended — No Coding Needed)
+
+1. Go to the [**GitHub Releases**](https://github.com/rushyaayt/Sposhify/releases/latest) page.
+2. Download **`Sposhify Setup 1.0.0.exe`**.
+3. Run the installer to set up Sposhify on Windows 10 or Windows 11 (x64) with desktop and Start Menu shortcuts.
+
+> **Note:** Because this is an unsigned open-source build, Windows SmartScreen may show a warning on first launch — click **More info → Run anyway** to proceed.
+
+### Option 2: Build & Run From Source
+
+#### Prerequisites
 
 - **Windows 10 or Windows 11** (x64)
 - **Node.js 20+** and **npm**
 
-### Install & Run in Development
+#### Clone, Install & Run
 
 ```bash
+git clone https://github.com/rushyaayt/Sposhify.git
+cd Sposhify
 npm install
 npm run dev
 ```
+
+#### Build & Package the Windows `.exe` Installer
+
+```bash
+npm run typecheck    # Verify TypeScript types (main, preload, renderer)
+npm test             # Run Vitest unit & integration tests
+npm run build        # Compile production bundles into out/
+npm run package:win  # Build Windows NSIS installer into dist-release/
+```
+
+The generated installer and unpacked executable will be placed in:
+- `dist-release/Sposhify Setup 1.0.0.exe` (NSIS installer)
+- `dist-release/win-unpacked/Sposhify.exe` (portable unpacked app)
 
 ### Available Scripts
 
@@ -130,16 +155,6 @@ npm run dev
 | `npm run test:watch` | Run Vitest in watch mode |
 | `npm run build` | Build production bundles into `out/` via `electron-vite` |
 | `npm run package:win` | Build and package the Windows NSIS installer into `dist-release/` |
-
-### Building the Windows Installer
-
-```bash
-npm run package:win
-```
-
-The installer and unpacked executable are output to:
-- `dist-release/Sposhify Setup 1.0.0.exe` (NSIS installer with desktop & Start Menu shortcuts)
-- `dist-release/win-unpacked/Sposhify.exe`
 
 ---
 
